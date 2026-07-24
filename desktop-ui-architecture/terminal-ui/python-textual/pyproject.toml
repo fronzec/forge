@@ -17,6 +17,9 @@ dev = [
     "pytest-asyncio>=0.24,<1",
 ]
 
+[project.scripts]
+terminal-ui = "forge_terminal_ui.ui.app:main"
+
 [tool.pytest.ini_options]
 addopts = "-q"
 asyncio_mode = "auto"
@@ -25,3 +28,6 @@ testpaths = ["tests"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"forge_terminal_ui.ui" = ["styles.tcss"]

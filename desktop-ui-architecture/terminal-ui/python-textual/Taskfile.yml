@@ -1,0 +1,30 @@
+version: '3'
+
+vars:
+  PYTHON_BIN: .venv/bin/python
+
+tasks:
+  install:
+    desc: Install the experiment and development dependencies
+    cmds:
+      - '{{.PYTHON_BIN}} -m pip install --editable ".[dev]"'
+
+  run:
+    desc: Run the terminal application with deterministic fixtures
+    cmds:
+      - '{{.PYTHON_BIN}} -m forge_terminal_ui'
+
+  run-real:
+    desc: Run explicitly against the configured host filesystem paths
+    cmds:
+      - '{{.PYTHON_BIN}} -m forge_terminal_ui --real-filesystem'
+
+  test:
+    desc: Run the focused test suite
+    cmds:
+      - '{{.PYTHON_BIN}} -m pytest'
+
+  compile:
+    desc: Compile the package and tests
+    cmds:
+      - '{{.PYTHON_BIN}} -m compileall -q src tests'

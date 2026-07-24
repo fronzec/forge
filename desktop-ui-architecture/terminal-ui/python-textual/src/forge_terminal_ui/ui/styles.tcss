@@ -1,0 +1,108 @@
+Screen {
+    background: #001a00;
+    color: #55ff55;
+}
+
+#tabs {
+    dock: top;
+    width: 1fr;
+    min-width: 0;
+    height: 3;
+    padding: 1 0;
+    overflow-x: hidden;
+    background: #002600;
+}
+
+#content {
+    height: 1fr;
+    width: 100%;
+    layout: vertical;
+}
+
+#list-pane {
+    height: 1fr;
+    min-height: 3;
+    padding: 0 1;
+}
+
+#list-title,
+#detail-title {
+    height: 1;
+    color: #55ff55;
+    text-style: bold;
+}
+
+#table {
+    height: 1fr;
+    min-height: 1;
+    border: round #006600;
+}
+
+#detail-pane {
+    height: 1fr;
+    min-height: 3;
+    padding: 0 1;
+    border-top: solid #006600;
+}
+
+#detail-scroll {
+    height: 1fr;
+    min-height: 1;
+    overflow-y: auto;
+    padding: 0 1;
+}
+
+#warning {
+    height: auto;
+    max-height: 2;
+    color: yellow;
+}
+
+#confirmation {
+    dock: bottom;
+    height: auto;
+    max-height: 3;
+    padding: 0 1;
+    background: #143300;
+    color: #55ff55;
+}
+
+#status-bar {
+    dock: bottom;
+    width: 1fr;
+    min-width: 0;
+    height: 1;
+    padding: 0;
+    overflow-x: hidden;
+    background: #002600;
+}
+
+DataTable > .datatable--header {
+    color: #55ff55;
+    text-style: bold;
+    background: #003300;
+}
+
+DataTable > .datatable--cursor {
+    background: #145214;
+    color: white;
+    text-style: bold;
+}
+
+.short #detail-pane {
+    display: none;
+}
+
+.short #list-pane {
+    height: 1fr;
+}
+
+.minimal #content,
+.minimal #confirmation {
+    display: none;
+}
+
+.minimal #tabs {
+    height: 1fr;
+    padding: 0;
+}
