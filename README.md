@@ -10,8 +10,6 @@ Use the [concept guidelines](docs/concepts.md) to place experiments by engineeri
 
 | Experiment | Purpose |
 | --- | --- |
-| [API client CLI / TMDB + Cobra](api-client-cli/tmdb/go-cobra/) | Explore a typed API client behind a Cobra command interface. |
-| [API wrapper / cached weather + `net/http`](api-wrapper/cached-weather/go-net-http/) | Wrap a weather API with Redis caching and per-IP rate limiting. |
 | [Application scaffolding / Express Generator](application-scaffolding/express-generator/node-express/) | Record the conventional routers, views, middleware, and error boundaries generated for Express. |
 | [Batch processing / generic jobs with GoBatch](batch-processing/generic-jobs/go-gobatch/) | Preserve a parked reader-processor-writer and partitioning proof of concept. |
 | [Batch processing / Spring Batch log aggregation](batch-processing/log-aggregation/java-spring-batch/) | Import CSV log records through a chunk-oriented batch job. |
@@ -19,6 +17,8 @@ Use the [concept guidelines](docs/concepts.md) to place experiments by engineeri
 | [Database sharding / order service with Spring and ShardingSphere](database-sharding/order-service/java-spring-shardingsphere/) | Route orders across two MySQL databases by order ID parity. |
 | [Desktop UI architecture / Qt Quick + PySide6](desktop-ui-architecture/qt-quick/python-pyside6/) | Compare a QML view with a minimal Python bootstrap. |
 | [Desktop UI architecture / Qt Widgets + PySide6](desktop-ui-architecture/qt-widgets/python-pyside6/) | Demonstrate widget composition and signal-slot interaction. |
+| [External service integration / cached weather + `net/http`](external-service-integration/cached-weather/go-net-http/) | Wrap a weather API with Redis caching and per-IP rate limiting. |
+| [External service integration / TMDB + Cobra](external-service-integration/tmdb/go-cobra/) | Explore a typed API client behind a Cobra command interface. |
 | [HTTP QUERY / Node.js + Fastify](http-query-rfc/node-fastify/) | Explore body-bearing HTTP QUERY requests with Fastify. |
 | [In-memory storage / HTTP key-value store](in-memory-storage/key-value-store/go-http/) | Expose a concurrent map through HTTP with Prometheus instrumentation. |
 | [Numeric precision / money with decimal libraries](numeric-precision/money/go-decimal/) | Compare floating-point pitfalls with rational and decimal representations. |
