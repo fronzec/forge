@@ -22,7 +22,7 @@ Use the [concept guidelines](docs/concepts.md) to place experiments by engineeri
 | [Desktop UI architecture / Terminal UI with Textual](desktop-ui-architecture/terminal-ui/python-textual/) | Explore a responsive stateful terminal UI with separated services, adapters, and rendering. |
 | [External service integration / cached weather + `net/http`](external-service-integration/cached-weather/go-net-http/) | Wrap a weather API with Redis caching and per-IP rate limiting. |
 | [External service integration / TMDB + Cobra](external-service-integration/tmdb/go-cobra/) | Explore a typed API client behind a Cobra command interface. |
-| [HTTP QUERY / Node.js + Fastify](http-query-rfc/node-fastify/) | Explore body-bearing HTTP QUERY requests with Fastify. |
+| [HTTP semantics and contracts / HTTP QUERY / Node.js + Fastify](http-semantics-and-contracts/http-query/node-fastify/) | Explore body-bearing HTTP QUERY requests with Fastify. |
 | [In-memory storage / HTTP key-value store](in-memory-storage/key-value-store/go-http/) | Expose a concurrent map through HTTP with Prometheus instrumentation. |
 | [Numeric precision / money with decimal libraries](numeric-precision/money/go-decimal/) | Compare floating-point pitfalls with rational and decimal representations. |
 | [REST API / DNF history with FastAPI](rest-api/system-history/python-fastapi/) | Parse local DNF transaction history through an asynchronous HTTP endpoint. |
