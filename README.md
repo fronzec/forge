@@ -17,8 +17,8 @@ Use the [concept guidelines](docs/concepts.md) to place experiments by engineeri
 | [Batch processing / Spring Batch log aggregation](batch-processing/log-aggregation/java-spring-batch/) | Import CSV log records through a chunk-oriented batch job. |
 | [Content management / Markdown notes with SQLite](content-management/markdown-notes/go-sqlite/) | Persist notes behind a repository boundary with a framework-free client. |
 | [Database sharding / order service with Spring and ShardingSphere](database-sharding/order-service/java-spring-shardingsphere/) | Route orders across two MySQL databases by order ID parity. |
-| [Declarative desktop UI / Qt Quick + PySide6](declarative-desktop-ui/qt-quick/python-pyside6/) | Compare a QML view with a minimal Python bootstrap. |
-| [Event-driven desktop UI / Qt Widgets + PySide6](event-driven-desktop-ui/qt-widgets/python-pyside6/) | Demonstrate widget composition and signal-slot interaction. |
+| [Desktop UI architecture / Qt Quick + PySide6](desktop-ui-architecture/qt-quick/python-pyside6/) | Compare a QML view with a minimal Python bootstrap. |
+| [Desktop UI architecture / Qt Widgets + PySide6](desktop-ui-architecture/qt-widgets/python-pyside6/) | Demonstrate widget composition and signal-slot interaction. |
 | [HTTP QUERY / Node.js + Fastify](http-query-rfc/node-fastify/) | Explore body-bearing HTTP QUERY requests with Fastify. |
 | [In-memory storage / HTTP key-value store](in-memory-storage/key-value-store/go-http/) | Expose a concurrent map through HTTP with Prometheus instrumentation. |
 | [Numeric precision / money with decimal libraries](numeric-precision/money/go-decimal/) | Compare floating-point pitfalls with rational and decimal representations. |
