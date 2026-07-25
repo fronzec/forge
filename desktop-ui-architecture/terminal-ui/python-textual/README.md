@@ -61,13 +61,14 @@ Status: **active experiment**. The bounded scope is the two-tab terminal UI and 
 
 ## Verification
 
-Verified on 2026-07-24 with Python 3.11.15:
+Verified on 2026-07-25 with Python 3.11.15:
 
 - `task compile` passed without activating the virtual environment.
 - `task test` passed without activating the virtual environment, with 30 tests.
 - `.venv/bin/python -m forge_terminal_ui --help` passed.
 - `uv pip check --python .venv/bin/python` reported that all installed packages are compatible.
-- Interactive `task run` was not executed in this session; headless Textual Pilot tests cover keyboard behavior, workflows, and constrained layouts.
+- Manual `task run-real` smoke test confirmed synchronization workflows for both Claude Code and OpenCode using `agents-md/preferences.md`.
+- Headless Textual Pilot tests cover keyboard behavior, workflows, and constrained layouts.
 
 ## Agent boundaries
 
