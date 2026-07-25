@@ -10,10 +10,11 @@ Use the [concept guidelines](docs/concepts.md) to place experiments by engineeri
 
 | Experiment | Purpose |
 | --- | --- |
-| [Application scaffolding / Express Generator](application-scaffolding/express-generator/node-express/) | Record the conventional routers, views, middleware, and error boundaries generated for Express. |
+| [Application boundaries / Express Generator](application-boundaries/express-generator/node-express/) | Record the conventional routers, views, middleware, and error boundaries generated for Express. |
+| [Application boundaries / Express Hello World](application-boundaries/hello-world/node-express/) | Demonstrate the minimum Express route and server lifecycle. |
+| [Application boundaries / Markdown notes with SQLite](application-boundaries/markdown-notes/go-sqlite/) | Persist notes behind a repository boundary with a framework-free client. |
 | [Batch processing / generic jobs with GoBatch](batch-processing/generic-jobs/go-gobatch/) | Preserve a parked reader-processor-writer and partitioning proof of concept. |
 | [Batch processing / Spring Batch log aggregation](batch-processing/log-aggregation/java-spring-batch/) | Import CSV log records through a chunk-oriented batch job. |
-| [Content management / Markdown notes with SQLite](content-management/markdown-notes/go-sqlite/) | Persist notes behind a repository boundary with a framework-free client. |
 | [Database sharding / order service with Spring and ShardingSphere](database-sharding/order-service/java-spring-shardingsphere/) | Route orders across two MySQL databases by order ID parity. |
 | [Desktop UI architecture / Qt Quick + PySide6](desktop-ui-architecture/qt-quick/python-pyside6/) | Compare a QML view with a minimal Python bootstrap. |
 | [Desktop UI architecture / Qt Widgets + PySide6](desktop-ui-architecture/qt-widgets/python-pyside6/) | Demonstrate widget composition and signal-slot interaction. |
@@ -26,5 +27,4 @@ Use the [concept guidelines](docs/concepts.md) to place experiments by engineeri
 | [REST API / DNF history with FastAPI](rest-api/system-history/python-fastapi/) | Parse local DNF transaction history through an asynchronous HTTP endpoint. |
 | [REST API / routing CRUD with Chi](rest-api/routing-crud/go-chi/) | Explore resource-oriented routing while proxying CRUD requests. |
 | [REST API / TODO service with Express and Sequelize](rest-api/todo-service/node-express-sequelize/) | Separate routing, controllers, and PostgreSQL persistence in a small task service. |
-| [Web framework basics / Express Hello World](web-framework-basics/hello-world/node-express/) | Demonstrate the minimum Express route and server lifecycle. |
 | [Web framework basics / FastAPI request validation](web-framework-basics/request-validation/python-fastapi/) | Demonstrate typed path, query, and body validation with FastAPI and Pydantic. |
