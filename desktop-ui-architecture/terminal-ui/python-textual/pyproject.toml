@@ -31,3 +31,4 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "forge_terminal_ui.ui" = ["styles.tcss"]
+"forge_terminal_ui.data" = ["preferences.md"]

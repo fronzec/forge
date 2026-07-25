@@ -328,6 +328,7 @@ class TerminalUIApp(App[None]):
             self.state.operation_in_flight
             or not self.state.rollback_available
             or self.state.last_result is None
+            or self.state.last_result.target.target_id != self.state.selected_target_id
         ):
             return
         result = self.state.last_result
@@ -405,7 +406,11 @@ class TerminalUIApp(App[None]):
         selected = self.state.preference_states[cursor]
         if cursor == self.state.preference_cursor and selected.target.target_id == self.state.selected_target_id:
             return
-        generation = self.state.generation + 1
+        rollback_available = (
+            self.state.last_result is not None
+            and self.state.last_result.target.target_id == selected.target.target_id
+            and self.state.last_result.rollback_available
+        )
         self.state = replace(
             self.state,
             preference_cursor=cursor,
@@ -419,10 +424,10 @@ class TerminalUIApp(App[None]):
             error_area=None,
             notice=None,
             preferences_loading=True,
-            generation=generation,
+            rollback_available=rollback_available,
         )
         self._render_all()
-        self._load_preferences(generation, selected.target.target_id)
+        self._load_preferences(self.state.generation, selected.target.target_id)
 
     def _scroll_detail(self, direction: int) -> None:
         page = max(1, self.state.height // 2)
@@ -678,7 +683,10 @@ class TerminalUIApp(App[None]):
                             self.state.pending_plan.preview,
                         )
                     )
-                if self.state.last_result is not None:
+                if (
+                    self.state.last_result is not None
+                    and self.state.last_result.target.target_id == selected.target.target_id
+                ):
                     lines.extend(("", f"Last operation: {self.state.last_result.message}"))
                 if self.state.rollback_available:
                     lines.append("Rollback: available once (press u).")

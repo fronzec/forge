@@ -11,6 +11,7 @@ from forge_terminal_ui.domain.models import (
     DependencyStatus,
     PreferenceTarget,
 )
+from forge_terminal_ui.domain.ports import BackupStore, DependencyProvider, FileStore, PreferencesSource
 
 from .adapters import (
     FileBackupStore,
@@ -20,6 +21,7 @@ from .adapters import (
     LocalFileStore,
     MemoryBackupStore,
     MemoryFileStore,
+    PackagePreferencesSource,
     StaticPreferencesSource,
 )
 from .registry import configured_targets
@@ -36,10 +38,10 @@ DEFAULT_SOURCE_PATH = Path(__file__).resolve().parents[3] / "agents-md" / "prefe
 
 @dataclass(frozen=True)
 class FixtureEnvironment:
-    source: StaticPreferencesSource
-    files: MemoryFileStore
-    backups: MemoryBackupStore
-    dependencies: FixtureDependencyProvider
+    source: PreferencesSource
+    files: FileStore
+    backups: BackupStore
+    dependencies: DependencyProvider
     service: PreferenceService
     targets: tuple[PreferenceTarget, ...]
 
@@ -95,7 +97,13 @@ def real_environment(
 ) -> FixtureEnvironment:
     """Build the explicit host-backed environment without changing defaults."""
     targets = configured_targets()
-    source = FilePreferencesSource(source_path or DEFAULT_SOURCE_PATH)
+    source = (
+        FilePreferencesSource(source_path)
+        if source_path is not None
+        else FilePreferencesSource(DEFAULT_SOURCE_PATH)
+        if DEFAULT_SOURCE_PATH.is_file()
+        else PackagePreferencesSource()
+    )
     files = LocalFileStore()
     backups = FileBackupStore(backup_root)
     dependencies = HostDependencyProvider()

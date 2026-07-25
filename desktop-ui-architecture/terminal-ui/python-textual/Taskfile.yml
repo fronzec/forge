@@ -28,3 +28,9 @@ tasks:
     desc: Compile the package and tests
     cmds:
       - '{{.PYTHON_BIN}} -m compileall -q src tests'
+
+  clean:
+    desc: Remove local virtualenv, caches, bytecode, and editable metadata
+    cmds:
+      - rm -rf .venv .pytest_cache dist build src/*.egg-info
+      - find . -type d -name __pycache__ -prune -exec rm -rf {} +

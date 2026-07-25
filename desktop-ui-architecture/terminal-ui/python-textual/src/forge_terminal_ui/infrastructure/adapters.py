@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import uuid
+from importlib.resources import files as resource_files
 from pathlib import Path
 from typing import Mapping, Sequence
 
@@ -36,6 +37,13 @@ class FilePreferencesSource:
 
     def read(self) -> str:
         return self.path.read_text(encoding="utf-8")
+
+
+class PackagePreferencesSource:
+    def read(self) -> str:
+        return resource_files("forge_terminal_ui.data").joinpath("preferences.md").read_text(
+            encoding="utf-8"
+        )
 
 
 class MemoryFileStore:
@@ -94,8 +102,9 @@ class LocalFileStore:
 
     def delete(self, path: Path) -> None:
         path = Path(path).expanduser()
-        if path.exists() or path.is_symlink():
-            path.unlink()
+        destination = path.resolve() if path.is_symlink() else path
+        if destination.exists() or destination.is_symlink():
+            destination.unlink()
 
 
 class MemoryBackupStore:
@@ -119,9 +128,12 @@ class FileBackupStore:
         self.root = root.expanduser()
 
     def create(self, target: PreferenceTarget, content: bytes) -> str:
-        self.root.mkdir(parents=True, exist_ok=True)
+        self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.root.chmod(0o700)
         backup_id = uuid.uuid4().hex
-        (self.root / f"{backup_id}.bak").write_bytes(content)
+        backup_path = self.root / f"{backup_id}.bak"
+        backup_path.write_bytes(content)
+        backup_path.chmod(0o600)
         return backup_id
 
     def read(self, backup_id: str) -> bytes:

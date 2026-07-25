@@ -80,6 +80,26 @@ async def test_preference_sync_requires_preview_confirmation_and_can_rollback() 
 
 
 @pytest.mark.asyncio
+async def test_switching_targets_hides_previous_target_rollback() -> None:
+    environment = fixture_environment()
+    app = TerminalUIApp(environment)
+    async with app.run_test(size=(80, 24)) as pilot:
+        await pilot.pause(0.1)
+        await pilot.press("right", "down", "s")
+        await pilot.pause(0.1)
+        await pilot.press("enter")
+        await pilot.pause(0.15)
+        assert app.state.rollback_available is True
+
+        await pilot.press("up")
+        await pilot.pause(0.05)
+        assert app.state.selected_target_id == "claude-code"
+        assert app.state.rollback_available is False
+        await pilot.press("u")
+        assert app.state.operation_in_flight is False
+
+
+@pytest.mark.asyncio
 async def test_remove_preview_can_be_cancelled_without_writing() -> None:
     environment = fixture_environment()
     before = environment.files.read(environment.targets[0].path)
@@ -117,6 +137,18 @@ async def test_stale_async_responses_do_not_replace_current_state() -> None:
         app.post_message(PreferencesLoaded(app.state.generation, "old-target", current_states))
         await pilot.pause(0.05)
         assert app.state.preference_states == current_states
+
+
+@pytest.mark.asyncio
+async def test_preference_selection_does_not_leave_dependency_refresh_loading() -> None:
+    app = TerminalUIApp()
+    async with app.run_test(size=(80, 24)) as pilot:
+        await pilot.pause(0.1)
+        await pilot.press("right")
+        generation = app.state.generation
+        await pilot.press("down")
+
+        assert app.state.generation == generation
 
 
 @pytest.mark.asyncio

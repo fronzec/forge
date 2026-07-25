@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import stat
 from pathlib import Path
 
 import pytest
@@ -26,6 +27,7 @@ from forge_terminal_ui.infrastructure.adapters import (
     MemoryFileStore,
     StaticPreferencesSource,
 )
+import forge_terminal_ui.infrastructure.fixtures as fixture_module
 from forge_terminal_ui.infrastructure.fixtures import (
     DEFAULT_SOURCE_PATH,
     PREFERENCES_SOURCE,
@@ -195,6 +197,9 @@ def test_local_filesystem_and_file_backup_adapters_restore_original_bytes(tmp_pa
     assert list((tmp_path / "backups").glob("*.bak"))
     service.rollback(result)
     assert files.read(target.path) == original
+    backup_path = next((tmp_path / "backups").glob("*.bak"))
+    assert stat.S_IMODE((tmp_path / "backups").stat().st_mode) == 0o700
+    assert stat.S_IMODE(backup_path.stat().st_mode) == 0o600
 
 
 def test_rollback_of_a_created_target_restores_nonexistence() -> None:
@@ -218,3 +223,34 @@ def test_rollback_rejects_external_changes_after_apply() -> None:
 
     with pytest.raises(RollbackError, match="changed"):
         environment.service.rollback(result)
+
+
+def test_broken_symlink_rollback_preserves_the_link_and_removes_created_destination(
+    tmp_path: Path,
+) -> None:
+    target = PreferenceTarget("local", "Local agent", tmp_path / "target.md")
+    destination = tmp_path / "destination.md"
+    target.path.symlink_to(destination)
+    files = LocalFileStore()
+    service = PreferenceService(
+        StaticPreferencesSource(PREFERENCES_SOURCE),
+        files,
+        FileBackupStore(tmp_path / "backups"),
+    )
+
+    result = service.apply(service.plan_sync(target))
+    assert target.path.is_symlink()
+    assert destination.exists()
+
+    service.rollback(result)
+
+    assert target.path.is_symlink()
+    assert not destination.exists()
+
+
+def test_installed_mode_falls_back_to_packaged_reference_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(fixture_module, "DEFAULT_SOURCE_PATH", tmp_path / "missing" / "preferences.md")
+
+    environment = real_environment()
+
+    assert environment.source.read() == PREFERENCES_SOURCE

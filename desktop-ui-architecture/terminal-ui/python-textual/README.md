@@ -39,13 +39,15 @@ task run
 task run-real
 task test
 task compile
+task clean
 ```
 
 Task commands use `.venv/bin/python` directly, so shell activation is optional. Equivalent test command: `.venv/bin/python -m pytest`.
+No dedicated lint task is configured for this focused experiment; `task compile` is the static syntax check.
 
 ## Configuration
 
-No secrets or environment variables are required. The versioned source of truth is `agents-md/preferences.md`; edit that file before running a real sync. Fixture target paths are configured through the target registry. The default command never touches host files. `task run-real` reads the versioned source, can write the managed sections in `~/.claude/CLAUDE.md` and `~/.config/opencode/AGENTS.md`, and stores backups under `~/.cache/forge-terminal-ui/backups`. Use `--source <path>` with the module entrypoint to override the reference source.
+No secrets or environment variables are required. The versioned source of truth is `agents-md/preferences.md`; edit that file before running a real sync. Installed distributions include the same content as a packaged fallback. Fixture target paths are configured through the target registry. The default command never touches host files. `task run-real` reads the versioned source, can write the managed sections in `~/.claude/CLAUDE.md` and `~/.config/opencode/AGENTS.md`, and stores backups under `~/.cache/forge-terminal-ui/backups`. Use `--source <path>` with the module entrypoint to override the reference source.
 
 ## Expected behavior
 
@@ -64,7 +66,7 @@ Status: **active experiment**. The bounded scope is the two-tab terminal UI and 
 Verified on 2026-07-25 with Python 3.11.15:
 
 - `task compile` passed without activating the virtual environment.
-- `task test` passed without activating the virtual environment, with 30 tests.
+- `task test` passed without activating the virtual environment, with 34 tests.
 - `.venv/bin/python -m forge_terminal_ui --help` passed.
 - `uv pip check --python .venv/bin/python` reported that all installed packages are compatible.
 - Manual `task run-real` smoke test confirmed synchronization workflows for both Claude Code and OpenCode using `agents-md/preferences.md`.
