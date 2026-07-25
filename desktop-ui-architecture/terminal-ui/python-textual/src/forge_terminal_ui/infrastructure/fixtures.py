@@ -31,6 +31,8 @@ PREFERENCES_SOURCE = """# Shared terminal preferences
 - Run the narrowest relevant verification before delivery.
 """
 
+DEFAULT_SOURCE_PATH = Path(__file__).resolve().parents[3] / "agents-md" / "preferences.md"
+
 
 @dataclass(frozen=True)
 class FixtureEnvironment:
@@ -88,12 +90,12 @@ def fixture_environment() -> FixtureEnvironment:
 
 
 def real_environment(
-    source_path: Path = Path("claude-md/preferences.md"),
+    source_path: Path | None = None,
     backup_root: Path = Path("~/.cache/forge-terminal-ui/backups"),
 ) -> FixtureEnvironment:
     """Build the explicit host-backed environment without changing defaults."""
     targets = configured_targets()
-    source = FilePreferencesSource(source_path)
+    source = FilePreferencesSource(source_path or DEFAULT_SOURCE_PATH)
     files = LocalFileStore()
     backups = FileBackupStore(backup_root)
     dependencies = HostDependencyProvider()

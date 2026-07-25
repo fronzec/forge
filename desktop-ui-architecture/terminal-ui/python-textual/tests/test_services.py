@@ -26,7 +26,12 @@ from forge_terminal_ui.infrastructure.adapters import (
     MemoryFileStore,
     StaticPreferencesSource,
 )
-from forge_terminal_ui.infrastructure.fixtures import PREFERENCES_SOURCE, fixture_environment
+from forge_terminal_ui.infrastructure.fixtures import (
+    DEFAULT_SOURCE_PATH,
+    PREFERENCES_SOURCE,
+    fixture_environment,
+    real_environment,
+)
 from forge_terminal_ui.infrastructure.registry import configured_targets
 
 
@@ -69,6 +74,13 @@ def test_host_dependency_adapter_keeps_registry_order_and_status_shape() -> None
 
     assert [record.name for record in records] == ["git", "python", "textual", "uv", "podman"]
     assert all(record.status.display for record in records)
+
+
+def test_real_environment_uses_the_versioned_reference_source() -> None:
+    environment = real_environment()
+
+    assert environment.source.path == DEFAULT_SOURCE_PATH
+    assert environment.source.read() == PREFERENCES_SOURCE
 
 
 def test_sync_preview_preserves_unrelated_content_and_supports_one_use_rollback() -> None:

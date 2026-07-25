@@ -45,7 +45,7 @@ Task commands use `.venv/bin/python` directly, so shell activation is optional. 
 
 ## Configuration
 
-No secrets or environment variables are required. Fixture target paths are configured through the target registry. The default command never touches host files. `task run-real` explicitly reads `claude-md/preferences.md`, can write the managed sections in `~/.claude/CLAUDE.md` and `~/.config/opencode/AGENTS.md`, and stores backups under `~/.cache/forge-terminal-ui/backups`.
+No secrets or environment variables are required. The versioned source of truth is `agents-md/preferences.md`; edit that file before running a real sync. Fixture target paths are configured through the target registry. The default command never touches host files. `task run-real` reads the versioned source, can write the managed sections in `~/.claude/CLAUDE.md` and `~/.config/opencode/AGENTS.md`, and stores backups under `~/.cache/forge-terminal-ui/backups`. Use `--source <path>` with the module entrypoint to override the reference source.
 
 ## Expected behavior
 
@@ -64,7 +64,7 @@ Status: **active experiment**. The bounded scope is the two-tab terminal UI and 
 Verified on 2026-07-24 with Python 3.11.15:
 
 - `task compile` passed without activating the virtual environment.
-- `task test` passed without activating the virtual environment, with 29 tests.
+- `task test` passed without activating the virtual environment, with 30 tests.
 - `.venv/bin/python -m forge_terminal_ui --help` passed.
 - `uv pip check --python .venv/bin/python` reported that all installed packages are compatible.
 - Interactive `task run` was not executed in this session; headless Textual Pilot tests cover keyboard behavior, workflows, and constrained layouts.

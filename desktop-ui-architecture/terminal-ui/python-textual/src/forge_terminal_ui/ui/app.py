@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import replace
+from pathlib import Path
 
 from rich.text import Text
 from textual import work
@@ -724,10 +725,19 @@ def main() -> None:
     parser.add_argument(
         "--real-filesystem",
         action="store_true",
-        help="Use claude-md/preferences.md and the configured host target paths.",
+        help="Use the reference source and configured host target paths.",
+    )
+    parser.add_argument(
+        "--source",
+        type=Path,
+        help="Override the reference preferences source in real filesystem mode.",
     )
     args = parser.parse_args()
-    environment = real_environment() if args.real_filesystem else fixture_environment()
+    environment = (
+        real_environment(source_path=args.source)
+        if args.real_filesystem
+        else fixture_environment()
+    )
     TerminalUIApp(environment).run()
 
 
