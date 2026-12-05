@@ -45,17 +45,20 @@ curl http://localhost:3000/api/todos
 
 ## Tradeoffs
 
-The snapshot has only a Jest setup test; it does not test the HTTP or database boundaries. Compose uses PostgreSQL 9.6, startup does not wait for database readiness, migrations run during application startup, and the historical dependencies may contain known vulnerabilities.
+The snapshot has only a Jest setup test; it does not test the HTTP or database boundaries. Startup does not wait for database readiness, so start `db` before `app` on a cold run, and migrations run during application startup. Twenty-two moderate advisories remain in `glob` and `minimatch` inside Jest, nodemon, and sequelize-cli; they affect development and migration tooling rather than the running service, and `npm audit` only offers downgrades. `package.json` overrides `uuid` to 11.1.1 because Sequelize 6 still requests the vulnerable 8.x line.
 
 ## Status
 
 Migrated learning snapshot from `fronzec/javascript-projects/todo-v1` at source commit `1ba7330`.
 
+Dependencies were upgraded on 2026-12-05 to clear known vulnerabilities: Express 4.22, Sequelize 6.37, sequelize-cli 6.6, Jest 30, Node.js 24 in the image, and PostgreSQL 18 in Compose. Unused packages (`body-parser`, `cors`, `uuid`, `winston`, `express-winston`, `supertest`, and `@babel/node`) were removed. The image build also now declares `ARG PORT` inside its stage and excludes `.env` files from the build context.
+
 ## Verification
 
-Verified on 2026-07-18:
+Verified on 2026-12-05 with Node.js 22 locally and Podman 6.0.2 with `podman-compose` 1.6.0:
 
-- `npm ci` installed the locked dependencies successfully and reported 71 vulnerabilities (5 low, 37 moderate, 22 high, 7 critical).
+- `npm audit` reported 22 moderate and no high or critical vulnerabilities.
 - `node --check` passed for all application, migration, and test JavaScript.
 - `npm test -- --runInBand` passed 1 test in 1 suite.
-- The PostgreSQL-backed runtime was not executed because the local Podman machine was unavailable. `podman-compose` 1.0.6 was found under Python 3.11.9 and Podman 5.8.2 was installed, but its socket refused the connection.
+- Runtime: PostgreSQL 18.7 accepted connections, the Node.js 24 image ran the migration and started the service, `GET /api/todos` returned HTTP `200`, `POST /api/todos` returned HTTP `201` with a `PENDING` task that the next `GET` listed, a body without `description` returned HTTP `500`, and an unknown route returned the `Hello World!` fallback.
+- Building the image with the previous `.dockerignore` copied `devEnv/.env` into `/app/devEnv`; with the current one it is absent.

@@ -1,6 +1,6 @@
 ARG PORT=3000
 
-FROM node:14-alpine AS node
+FROM node:24-alpine AS node
 
 # Builder stage
 FROM node AS builder
@@ -15,12 +15,13 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install the libraries as user node
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # Copy the rest of the code
 COPY . .
 
-# Open desired port
+# Open desired port (ARG declared before FROM is not visible inside a stage)
+ARG PORT
 EXPOSE ${PORT}
 
 # Run development server
