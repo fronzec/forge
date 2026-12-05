@@ -69,7 +69,7 @@ async def read_deprecated_query(
         description="Query string for items that have a good match",
         min_length=3,
         max_length=50,
-        regex="^fixedquery$",
+        pattern="^fixedquery$",
         deprecated=True,
     )
 ):
@@ -123,7 +123,7 @@ async def read_product(item_id: str, needy: str):
 
 @app.post("/items/")
 async def create_item(item: Item):
-    item_dict = item.dict()
+    item_dict = item.model_dump()
     if item.tax:
         item_dict.update({"price_with_tax": item.price + item.tax})
     return item_dict
@@ -131,12 +131,12 @@ async def create_item(item: Item):
 
 @app.put("/items/{item_id}")
 async def update_item(item_id: int, item: Item):
-    return {"item_id": item_id, **item.dict()}
+    return {"item_id": item_id, **item.model_dump()}
 
 
 @app.put("/itemsoptional/{item_id}")
 async def update_optional_item(item_id: int, item: Optional[Item] = None):
-    return {"item_id": item_id, **(item.dict() if item else {})}
+    return {"item_id": item_id, **(item.model_dump() if item else {})}
 
 
 @app.put("/items/multibody/{item_id}")
@@ -165,7 +165,7 @@ async def update_embedded_item(item_id: int, item: Item = Body(..., embed=True))
 
 @app.put("/items2/{item_id}")
 async def create_item2(item_id: int, item: Item, q: Optional[str] = None):
-    result = {"item_id": item_id, **item.dict()}
+    result = {"item_id": item_id, **item.model_dump()}
     if q:
         result.update({"q": q})
     return result

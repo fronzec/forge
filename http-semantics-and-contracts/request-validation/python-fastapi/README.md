@@ -31,27 +31,29 @@ Open `http://127.0.0.1:8000/docs` or run the companion requests in `requests.htt
 
 ## Expected behavior
 
-- Typed path and query parameters reject values outside their declared constraints with HTTP `422`.
+- Typed path and query parameters reject values outside their declared constraints with HTTP `422` and a Pydantic 2 error list whose entries carry `type`, `loc`, `msg`, and `input`.
 - Item bodies are parsed into Pydantic models and returned as JSON.
 - `PUT /itemsoptional/{item_id}` accepts either an item body or no body.
 - Multi-body and embedded-body endpoints demonstrate their distinct JSON shapes.
 
 ## Tradeoffs
 
-The repeated endpoint shapes favor tutorial visibility over application structure. Data is not persisted, several names are intentionally reused, and the historical FastAPI/Pydantic generation is pinned for snapshot fidelity rather than production use.
+The repeated endpoint shapes favor tutorial visibility over application structure. Data is not persisted, several names are intentionally reused, and dependencies are pinned to a verified set rather than tracked automatically.
 
 ## Status
 
 Migrated snapshot from `fronzec/fastapi-projects/tutorial` at source commit `7a35799`.
 
+Dependencies were upgraded on 2026-12-05 from FastAPI 0.85 and Pydantic 1 to FastAPI 0.165 and Pydantic 2 to clear known vulnerabilities; the source commit preserves the original generation.
+
 ## Verification
 
-Verified on 2026-07-18 with Python 3.11.15:
+Verified on 2026-12-05 with Python 3.11.15:
 
 - `uv pip install --python <temporary-venv>/bin/python --requirement requirements.txt` installed the pinned dependency set.
 - `uv pip check --python <temporary-venv>/bin/python` reported that all installed packages are compatible.
-- Compiling and importing `main.py` passed.
-- Runtime smoke requests verified `GET /hello/Forge`, the bodyless optional-item update, and HTTP `422` for invalid constrained parameters.
+- `osv-scanner scan source -L requirements.txt` reported no known vulnerabilities.
+- A local Uvicorn server answered 28 requests covering every endpoint. Every status code and every successful response body matched the previous dependency generation; only the `422` error bodies changed to the Pydantic 2 shape.
 
 ## Agent boundaries
 
