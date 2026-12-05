@@ -31,6 +31,8 @@ task setup
 task run
 ```
 
+Checkouts that ran this experiment before the 2026-12-05 upgrade still hold `db1-data` and `db2-data` volumes initialized by MySQL 8.0.23. MySQL 8.4 only supports in-place upgrades from 8.0.37 or later, so run `task cleanup` once before `task setup` to discard those disposable volumes; otherwise the shards may never become healthy.
+
 In another terminal, execute `requests.http` or send the odd/even examples with `curl`:
 
 ```bash
@@ -93,20 +95,25 @@ The first query should contain only ID 2; the second should contain only ID 1. R
 - Fixed default host ports 3306 and 3307 simplify the routing proof but can collide with existing MySQL instances.
 - Local `root` credentials reduce setup friction but are intentionally unsafe outside an isolated development machine.
 - `order` is reserved in MySQL, so direct SQL must quote the table name with backticks.
-- Spring Boot 3.1.5, ShardingSphere JDBC 5.3.2, MySQL 8.0.23, and the Maven wrapper are preserved historical snapshot versions, not upgrade recommendations.
+- ShardingSphere JDBC 5.5 ships optional SPI implementations as separate modules, so `pom.xml` declares the classpath URL loader, Hikari pool, standalone memory repository, sharding, authority, and MySQL connector/parser modules explicitly.
+- ShardingSphere's SQL federation still pulls Calcite 1.40 and Commons Lang 2.4, which carry two medium advisories (GHSA-c2rv-hwqm-wjpg, GHSA-j288-q9x7-2f5v). Federation is not enabled here, and overriding them under ShardingSphere is untested, so they remain as accepted residual risk.
+- `sharding.yml` requires TLS (`sslMode=REQUIRED`) because MySQL's default `caching_sha2_password` authentication rejects plaintext connections without public key retrieval.
 - The Compose file does not force an architecture, allowing the image runtime to select an ARM64 or x86_64 variant when available.
 
 ## Status
 
 **Migrated snapshot.** Migrated from `fronzec/spring-projects` commit `c72d2e7ac4e041e61d4f8602f9b494b74ed050fa`. Snapshot behavior is preserved except for portable environment configuration, the current MySQL driver class, a reproducible local harness, and focused infrastructure-independent tests.
 
+Dependencies were upgraded on 2026-12-05 from Spring Boot 3.1.5, ShardingSphere JDBC 5.3.2, and MySQL 8.0.23 to Spring Boot 4.2.0, ShardingSphere JDBC 5.5.3, and MySQL 8.4 to clear known vulnerabilities, including `log4j` 1.2.17 pulled through ZooKeeper; the source commit preserves the original generation.
+
 ## Verification
 
-Verification on 2026-07-18:
+Verification on 2026-12-05 with Java 22 targeting release 17:
 
-- Static: `git diff --check` and `xmllint --noout pom.xml` passed. Ruby Psych parsed `application.yml`, `sharding.yml`, `docker-compose.yml`, and `Taskfile.yml`; Compose-specific validation could not run because the installed `podman-compose` pyenv shim has no executable in the active Python version.
-- Build/unit: `./mvnw test` and `./mvnw verify` passed with 4 tests, 0 failures, 0 errors, and 0 skipped; the latter produced the executable JAR before cleanup.
-- Runtime: `podman info` confirmed Podman 5.8.2 on Darwin ARM64 but could not connect because the Podman machine was stopped. No machine was started and no container, HTTP, or physical routing proof is claimed.
+- Build/unit: `./mvnw test` and `./mvnw verify` passed with 4 tests, 0 failures, 0 errors, and 0 skipped.
+- Runtime: both `mysql:8.4` shards reached healthy through `podman-compose`, the service started over TLS, `POST /orders` and `GET /orders/{id}` returned HTTP 200 for IDs 1 and 2, and a missing ID returned HTTP 500 from the `Order not found` exception.
+- Physical routing: direct SQL found only ID 2 in `db1` and only ID 1 in `db2`.
+- Dependencies: `osv-scanner scan source -L pom.xml` reported no critical or high advisories; the two medium residual advisories are listed under Tradeoffs.
 
 The unit tests exercise service and controller behavior directly and deliberately do not load the Spring context or connect to MySQL. The HTTP/SQL sequence above is the exact manual routing proof because automating the complete process reliably would require a dedicated orchestration script beyond this experiment's scope.
 

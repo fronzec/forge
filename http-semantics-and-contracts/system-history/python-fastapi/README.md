@@ -14,7 +14,7 @@ A small HTTP boundary can turn line-oriented system history into typed JSON with
 | --- | --- |
 | `main.py` | Reads `history.txt`, validates each transaction with Pydantic, and serves `GET /`. |
 | `history.txt` | Provides a safe fixture with the three fields consumed by the parser. |
-| `Dockerfile` | Runs the historical dependency set on Python 3.11 without the source repository's end-of-life Fedora image. |
+| `Dockerfile` | Runs the pinned dependency set on Python 3.11 without the source repository's end-of-life Fedora image. |
 
 ## Quick path
 
@@ -46,21 +46,23 @@ The application reads `history.txt` from its working directory. Replace the comm
 
 ## Tradeoffs
 
-The parser intentionally consumes only the first three pipe-delimited columns and reads the complete file for every request. The pinned FastAPI generation is preserved from the source period for snapshot fidelity and is not a production dependency baseline.
+The parser intentionally consumes only the first three pipe-delimited columns and reads the complete file for every request. Dependencies are pinned to a verified set rather than tracked automatically.
 
 ## Status
 
 Migrated snapshot from `fronzec/fastapi-projects/hello-world` at source commit `7a35799`.
 
+Dependencies were upgraded on 2026-12-05 from FastAPI 0.85 and Pydantic 1 to FastAPI 0.165 and Pydantic 2 to clear known vulnerabilities; the source commit preserves the original generation.
+
 ## Verification
 
-Verified on 2026-07-18 with Python 3.11.15:
+Verified on 2026-12-05 with Python 3.11.15:
 
 - `uv pip install --python <temporary-venv>/bin/python --requirement requirements.txt` installed the pinned dependency set.
 - `uv pip check --python <temporary-venv>/bin/python` reported that all installed packages are compatible.
-- Compiling and importing `main.py` passed.
-- A local Uvicorn server returned both typed fixture transactions from `GET /`.
-- The container build was skipped because Podman 5.8.2 could not connect to its stopped local machine.
+- `osv-scanner scan source -L requirements.txt` reported no known vulnerabilities.
+- A local Uvicorn server returned both typed fixture transactions from `GET /`, identical to the previous dependency generation.
+- The container build was not run.
 
 ## Agent boundaries
 
