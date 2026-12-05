@@ -7,7 +7,7 @@ toolchain go1.26.4
 require (
 	github.com/jedib0t/go-pretty/v6 v6.8.1
 	github.com/spf13/cobra v1.10.2
-	golang.org/x/text v0.38.0
+	golang.org/x/text v0.44.0
 )
 
 require (
