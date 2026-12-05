@@ -35,6 +35,8 @@ Set `DEBUG=hello-world-expgen:*` to enable namespaced debug output.
 
 The source repository accidentally excluded `bin/www` through a generic Eclipse `bin/` ignore rule. Forge restores that standard generated bootstrap so the snapshot is runnable. Express 4, Jade, and the transitive dependencies remain at their historical versions and are not suitable as production defaults.
 
+**Known vulnerabilities (deliberately not upgraded).** As of 2026-12-05, `npm audit` reports critical and high advisories in this snapshot, including Express 4.16, `qs`, `path-to-regexp`, `body-parser`, `send`, `serve-static`, `morgan`, and the unmaintained `jade` template engine with its `uglify-js` and `clean-css` dependencies. Upgrading them would change the generated output this experiment records, so the dependency set stays as generated. Run it only on localhost, never expose it to a network, and do not reuse it as a template; current Express templates come from a fresh `express-generator` run.
+
 ## Status
 
 Migrated snapshot from `fronzec/javascript-projects/hello-world-expgen` at source commit `1ba7330`, with the missing generated server bootstrap restored.
