@@ -31,6 +31,8 @@ task setup
 task run
 ```
 
+Checkouts that ran this experiment before the 2026-12-05 upgrade still hold `db1-data` and `db2-data` volumes initialized by MySQL 8.0.23. MySQL 8.4 only supports in-place upgrades from 8.0.37 or later, so run `task cleanup` once before `task setup` to discard those disposable volumes; otherwise the shards may never become healthy.
+
 In another terminal, execute `requests.http` or send the odd/even examples with `curl`:
 
 ```bash

@@ -62,3 +62,27 @@ Verified on 2026-12-05 with Node.js 22 locally and Podman 6.0.2 with `podman-com
 - `npm test -- --runInBand` passed 1 test in 1 suite.
 - Runtime: PostgreSQL 18.7 accepted connections, the Node.js 24 image ran the migration and started the service, `GET /api/todos` returned HTTP `200`, `POST /api/todos` returned HTTP `201` with a `PENDING` task that the next `GET` listed, a body without `description` returned HTTP `500`, and an unknown route returned the `Hello World!` fallback.
 - Building the image with the previous `.dockerignore` copied `devEnv/.env` into `/app/devEnv`; with the current one it is absent.
+
+Commands used for the runtime and image checks, from this directory with a running Podman machine:
+
+```sh
+cp devEnv/example.env devEnv/.env
+sed -i '' 's/^DB_HOST=localhost/DB_HOST=db/' devEnv/.env   # GNU sed: sed -i 's/.../.../'
+podman-compose -f devEnv/docker-compose.yml up -d db
+podman exec devenv_db_1 pg_isready                         # wait for "accepting connections"
+podman-compose -f devEnv/docker-compose.yml up -d --build app
+podman logs devenv_app_1                                   # expect the migration and "Service started in port 3000"
+
+curl -i http://localhost:3000/api/todos                    # 200 {"tasks":[]}
+curl -i -X POST http://localhost:3000/api/todos \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"the title","description":"the description","status":"DONE"}'   # 201, status "PENDING"
+curl -i -X POST http://localhost:3000/api/todos \
+  -H 'Content-Type: application/json' -d '{"title":"no description"}'          # 500
+curl -i http://localhost:3000/anything/else                # 200 {"message":"Hello World!"}
+
+podman run --rm --entrypoint ls devenv_app -a /app/devEnv  # .env must not be listed
+
+podman-compose -f devEnv/docker-compose.yml down --volumes
+rm devEnv/.env
+```
